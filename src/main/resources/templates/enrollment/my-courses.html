@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Courses</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        .unenroll-btn {
+            background-color: #c0392b;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .unenroll-btn:hover { background-color: #a93226; }
+    </style>
+</head>
+<body>
+<h2>My Enrolled Courses</h2>
+<p>Student: <strong th:text="${studentName}"></strong></p>
+<p th:if="${message}" th:text="${message}" style="color: green;"></p>
+<p>
+    <a href="/courses">Back to Browse Courses</a> |
+    <a href="/logout">Logout</a>
+</p>
+<table>
+    <tr>
+        <th>Enrollment ID</th>
+        <th>Course Name</th>
+        <th>Description</th>
+        <th>Credits</th>
+        <th>Enrollment Date</th>
+        <th>Assignments</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="enrollment : ${enrollments}">
+        <td th:text="${enrollment.id}"></td>
+        <td th:text="${enrollment.course.courseName}"></td>
+        <td th:text="${enrollment.course.description}"></td>
+        <td th:text="${enrollment.course.credits}"></td>
+        <td th:text="${enrollment.enrollmentDate}"></td>
+        <td><a th:href="@{'/courses/' + ${enrollment.course.id} + '/assignments'}">View</a></td>
+        <td>
+            <form th:action="@{'/unenroll/' + ${enrollment.id}}" method="post">
+                <button type="submit" class="unenroll-btn">Unenroll</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

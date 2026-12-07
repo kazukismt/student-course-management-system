@@ -1,0 +1,29 @@
+# Maven build output
+target/
+*.class
+
+# IDE configuration
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+*.iml
+
+# Log files
+*.log
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+
+# Database dumps
+*.sql.gz
+*.dump
+
+# Operating system files
+.DS_Store
+Thumbs.db

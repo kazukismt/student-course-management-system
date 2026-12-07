@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Browse Courses</title>
+</head>
+<body>
+<h2>Available Courses</h2>
+<p th:if="${message}" th:text="${message}"></p>
+<p>
+    <a th:href="@{/my-courses}">My Courses</a> |
+    <a th:href="@{/logout}">Logout</a>
+</p>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Course Name</th>
+        <th>Description</th>
+        <th>Credits</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="course : ${courses}">
+        <td th:text="${course.id}"></td>
+        <td th:text="${course.courseName}"></td>
+        <td th:text="${course.description}"></td>
+        <td th:text="${course.credits}"></td>
+        <td>
+            <form th:action="@{'/enroll/' + ${course.id}}" method="post" style="display:inline;">
+                <button type="submit">Enroll</button>
+            </form>
+            <a th:href="@{'/courses/' + ${course.id} + '/assignments'}">View Assignments</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
